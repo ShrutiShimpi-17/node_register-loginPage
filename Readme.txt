@@ -13,5 +13,6 @@ git status
 git add .
 git config
 
-git config users.name "shruti"
+git config name "shruti"
 git config users.email "shrutishimpi2025@gmail.com"
+  git https://github.com/ShrutiShimpi-17/node_register-login_page.git
