@@ -1,3 +1,8 @@
+var payUMoney = require("payumoney_nodejs");
+payUMoney.setProdKeys("6PqKSK15", "sAOVPuJG2X"); //merchant key and salt key
+
+payUMoney.isProdMode(true);
+
 const mongoose = require("mongoose");
 const express = require("express");
 
@@ -47,6 +52,33 @@ app.post("/registerAction", async (req, res) => {
   } catch (error) {
     res.send("Error " + error);
   }
+});
+
+app.post("/payment", (req, res) => {
+  req.body.txnid = Math.round(Math.random() * 1000000);
+  req.body.surl = "http://localhost:3000/success";
+  req.body.furl = "http://localhost:3000/failure";
+
+  console.log(req.body);
+
+  payUMoney.pay(req.body, function (error, response) {
+    if (error) {
+      // Some error console.log(response);
+    } else {
+    console.log(response);
+
+      // You will get a link in response to redirect to payUMoney
+      res.redirect(response);
+    }
+  });
+  // console.log(req.body);
+});
+app.post("/success", (req, res) => {
+  res.send("Payment successfull");
+});
+
+app.post("/failure", (req, res) => {
+  res.send("Payment failed");
 });
 
 app.listen(3000);
